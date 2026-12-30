@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict YkN0x9BAqgN8Cucqm2czKUaP9RltpFATc64N4QrfpgKMcIpfI7uDKslyQBTtJpi
+\restrict 0VFsBS6SJYO1VRlhBp4jSekGJ7nG20bRrRf9cj6KjzQTRfXp9DBDGOLfXiteGFM
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -27200,5 +27200,5 @@ ALTER TABLE ONLY public.workspace_database
 -- PostgreSQL database dump complete
 --
 
-\unrestrict YkN0x9BAqgN8Cucqm2czKUaP9RltpFATc64N4QrfpgKMcIpfI7uDKslyQBTtJpi
+\unrestrict 0VFsBS6SJYO1VRlhBp4jSekGJ7nG20bRrRf9cj6KjzQTRfXp9DBDGOLfXiteGFM
 
