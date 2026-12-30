@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "revision": 1,
+  "primary": "local",
+  "launchMode": "primary",
+  "lastUsed": "local",
+  "connections": [
+    {
+      "id": "local",
+      "kind": "local",
+      "label": "This device"
+    }
+  ]
+}

@@ -2393,6 +2393,8 @@ telemetry:
     enabled: false
     send: false
     offer_version: 2
+webapp:
+  enabled: true
 
 
 # =============================================================================

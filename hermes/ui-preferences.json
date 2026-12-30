@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "generation": "c85459769a5a1e9d",
+  "revision": 4,
+  "values": {
+    "hermes.desktop.guidance.v1": "{\"firstTimeSplash\":\"not_applicable\",\"renameSplash\":\"not_applicable\"}",
+    "hermes.desktop.sidebarShowArchived": "false"
+  }
+}

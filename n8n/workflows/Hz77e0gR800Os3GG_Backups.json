@@ -1,0 +1,381 @@
+{
+  "active": true,
+  "activeVersion": {
+    "authors": "Javier Figueroa",
+    "autosaved": true,
+    "connections": {
+      "Insertar Commit en BBDD": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Send a text message",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Webhook": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Insertar Commit en BBDD",
+              "type": "main"
+            }
+          ]
+        ]
+      }
+    },
+    "createdAt": "2026-12-30T22:44:55.878Z",
+    "description": "",
+    "name": "Version 2a4cac35",
+    "nodeGroups": [],
+    "nodes": [
+      {
+        "id": "f17803d5-62ab-4e8f-aed1-37ba5a17f387",
+        "name": "Webhook",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "httpMethod": "POST",
+          "options": {},
+          "path": "backup-status"
+        },
+        "position": [
+          0,
+          0
+        ],
+        "type": "n8n-nodes-base.webhook",
+        "typeVersion": 2.3,
+        "webhookId": "aca982f2-589d-43a2-a037-b8f6f92969ae"
+      },
+      {
+        "credentials": {
+          "postgres": {
+            "id": "6NEYLLq4suSAvL0O",
+            "name": "Postgres account"
+          }
+        },
+        "id": "70fee00e-ba1d-4ed5-a4d5-45850125bf3c",
+        "name": "Insertar Commit en BBDD",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "columns": {
+            "attemptToConvertTypes": false,
+            "convertFieldsToString": false,
+            "mappingMode": "defineBelow",
+            "matchingColumns": [
+              "id"
+            ],
+            "schema": [
+              {
+                "canBeUsedToMatch": true,
+                "defaultMatch": true,
+                "display": true,
+                "displayName": "id",
+                "id": "id",
+                "removed": false,
+                "required": false,
+                "type": "number"
+              },
+              {
+                "canBeUsedToMatch": true,
+                "defaultMatch": false,
+                "display": true,
+                "displayName": "ts",
+                "id": "ts",
+                "required": false,
+                "type": "dateTime"
+              },
+              {
+                "canBeUsedToMatch": true,
+                "defaultMatch": false,
+                "display": true,
+                "displayName": "host",
+                "id": "host",
+                "required": true,
+                "type": "string"
+              },
+              {
+                "canBeUsedToMatch": true,
+                "defaultMatch": false,
+                "display": true,
+                "displayName": "status",
+                "id": "status",
+                "required": true,
+                "type": "string"
+              },
+              {
+                "canBeUsedToMatch": true,
+                "defaultMatch": false,
+                "display": true,
+                "displayName": "commit_hash",
+                "id": "commit_hash",
+                "required": false,
+                "type": "string"
+              },
+              {
+                "canBeUsedToMatch": true,
+                "defaultMatch": false,
+                "display": true,
+                "displayName": "msg",
+                "id": "msg",
+                "required": false,
+                "type": "string"
+              }
+            ],
+            "value": {
+              "commit_hash": "={{ $json.body.commit }}",
+              "host": "={{ $json.body.host }}",
+              "msg": "={{ $json.body.msg }}",
+              "status": "={{ $json.body.status }}",
+              "ts": "={{ $json.body.ts }}"
+            }
+          },
+          "options": {},
+          "schema": {
+            "__rl": true,
+            "mode": "list",
+            "value": "public"
+          },
+          "table": {
+            "__rl": true,
+            "cachedResultName": "homelab_backups",
+            "mode": "list",
+            "value": "homelab_backups"
+          }
+        },
+        "position": [
+          224,
+          0
+        ],
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9
+      },
+      {
+        "credentials": {
+          "telegramApi": {
+            "id": "zNFHneqxddkzJDNF",
+            "name": "Homelab Health Bot"
+          }
+        },
+        "id": "d816c02d-c0ed-4ed4-820b-25d85d8bf98a",
+        "name": "Send a text message",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "additionalFields": {},
+          "chatId": "6234168832",
+          "text": "={{ $('Webhook').item.json.body.status === 'ok' ? '✅' : '❌' }} Backup GitHub ({{ $('Webhook').item.json.body.host }})\n• Estado: {{ $('Webhook').item.json.body.status }}\n• Commit: {{ $('Webhook').item.json.body.commit || 'sin cambios' }}\n• Fecha: {{ $('Webhook').item.json.body.ts }}\n• Detalle: {{ $('Webhook').item.json.body.msg }}"
+        },
+        "position": [
+          448,
+          0
+        ],
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.3,
+        "webhookId": "07be36bc-7f80-4772-8cda-a14dc65d8c26"
+      }
+    ],
+    "updatedAt": "2026-12-30T22:56:01.000Z",
+    "versionId": "2a4cac35-a596-451e-8225-3cad10e50f41",
+    "workflowId": "Hz77e0gR800Os3GG",
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-12-30T22:56:01.505Z",
+        "event": "activated",
+        "id": 4,
+        "userId": "4fec0c8c-0da7-436c-bd68-6df97856d10c",
+        "versionId": "2a4cac35-a596-451e-8225-3cad10e50f41",
+        "workflowId": "Hz77e0gR800Os3GG"
+      }
+    ]
+  },
+  "activeVersionId": "2a4cac35-a596-451e-8225-3cad10e50f41",
+  "connections": {
+    "Insertar Commit en BBDD": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Send a text message",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Insertar Commit en BBDD",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "description": null,
+  "id": "Hz77e0gR800Os3GG",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Backups",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "f17803d5-62ab-4e8f-aed1-37ba5a17f387",
+      "name": "Webhook",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "httpMethod": "POST",
+        "options": {},
+        "path": "backup-status"
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "webhookId": "aca982f2-589d-43a2-a037-b8f6f92969ae"
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "6NEYLLq4suSAvL0O",
+          "name": "Postgres account"
+        }
+      },
+      "id": "70fee00e-ba1d-4ed5-a4d5-45850125bf3c",
+      "name": "Insertar Commit en BBDD",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "columns": {
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false,
+          "mappingMode": "defineBelow",
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": true,
+              "display": true,
+              "displayName": "id",
+              "id": "id",
+              "removed": false,
+              "required": false,
+              "type": "number"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "ts",
+              "id": "ts",
+              "required": false,
+              "type": "dateTime"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "host",
+              "id": "host",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "status",
+              "id": "status",
+              "required": true,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "commit_hash",
+              "id": "commit_hash",
+              "required": false,
+              "type": "string"
+            },
+            {
+              "canBeUsedToMatch": true,
+              "defaultMatch": false,
+              "display": true,
+              "displayName": "msg",
+              "id": "msg",
+              "required": false,
+              "type": "string"
+            }
+          ],
+          "value": {
+            "commit_hash": "={{ $json.body.commit }}",
+            "host": "={{ $json.body.host }}",
+            "msg": "={{ $json.body.msg }}",
+            "status": "={{ $json.body.status }}",
+            "ts": "={{ $json.body.ts }}"
+          }
+        },
+        "options": {},
+        "schema": {
+          "__rl": true,
+          "mode": "list",
+          "value": "public"
+        },
+        "table": {
+          "__rl": true,
+          "cachedResultName": "homelab_backups",
+          "mode": "list",
+          "value": "homelab_backups"
+        }
+      },
+      "position": [
+        224,
+        0
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9
+    },
+    {
+      "credentials": {
+        "telegramApi": {
+          "id": "zNFHneqxddkzJDNF",
+          "name": "Homelab Health Bot"
+        }
+      },
+      "id": "d816c02d-c0ed-4ed4-820b-25d85d8bf98a",
+      "name": "Send a text message",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "additionalFields": {},
+        "chatId": "6234168832",
+        "text": "={{ $('Webhook').item.json.body.status === 'ok' ? '✅' : '❌' }} Backup GitHub ({{ $('Webhook').item.json.body.host }})\n• Estado: {{ $('Webhook').item.json.body.status }}\n• Commit: {{ $('Webhook').item.json.body.commit || 'sin cambios' }}\n• Fecha: {{ $('Webhook').item.json.body.ts }}\n• Detalle: {{ $('Webhook').item.json.body.msg }}"
+      },
+      "position": [
+        448,
+        0
+      ],
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "webhookId": "07be36bc-7f80-4772-8cda-a14dc65d8c26"
+    }
+  ],
+  "parentFolder": null,
+  "pinData": {},
+  "settings": {
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "tags": [],
+  "versionCounter": 37
+}
