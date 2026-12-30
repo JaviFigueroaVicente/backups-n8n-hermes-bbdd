@@ -1,6 +1,0 @@
-# Archivos temporales o de estado local de Obsidian
-.obsidian/workspace*
-.obsidian/cache/
-.obsidian/plugins/*/data.json
-.trash/
-*.tmp
