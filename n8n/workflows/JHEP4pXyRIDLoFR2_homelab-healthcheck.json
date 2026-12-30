@@ -1,0 +1,385 @@
+{
+  "active": true,
+  "activeVersion": {
+    "authors": "Javier Figueroa",
+    "autosaved": true,
+    "connections": {
+      "Evaluate Health": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Any Failure?",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Metabase Health": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Postgres Health",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Postgres Health": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Evaluate Health",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Metabase Health",
+              "type": "main"
+            }
+          ]
+        ]
+      }
+    },
+    "createdAt": "2026-12-29T21:10:37.764Z",
+    "description": null,
+    "name": null,
+    "nodeGroups": [],
+    "nodes": [
+      {
+        "id": "09c7d2e6-9976-41c0-971f-8f37a8b3b708",
+        "name": "Schedule Trigger",
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "field": "hours"
+              }
+            ]
+          }
+        },
+        "position": [
+          0,
+          0
+        ],
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4
+      },
+      {
+        "id": "5fe96caa-50f7-4dea-98de-94f172210a1f",
+        "name": "Metabase Health",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "options": {},
+          "url": "http://metabase:3000/api/health"
+        },
+        "position": [
+          224,
+          0
+        ],
+        "type": "n8n-nodes-base.httpRequest",
+        "typeVersion": 4.5
+      },
+      {
+        "credentials": {
+          "postgres": {
+            "id": "6NEYLLq4suSAvL0O",
+            "name": "Postgres account"
+          }
+        },
+        "id": "23ba7a49-d099-4db8-adfb-0fccb8935c53",
+        "name": "Postgres Health",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "operation": "executeQuery",
+          "options": {},
+          "query": "SELECT 1 AS ok"
+        },
+        "position": [
+          448,
+          0
+        ],
+        "type": "n8n-nodes-base.postgres",
+        "typeVersion": 2.9
+      },
+      {
+        "id": "4685144c-7d91-4508-81a5-da437c10e319",
+        "name": "Evaluate Health",
+        "parameters": {
+          "jsCode": "let metabaseOk = false;\ntry {\n  const mb = $('Metabase Health').first().json;\n  metabaseOk = Boolean(mb && mb.status === 'ok');\n} catch (e) {\n  metabaseOk = false;\n}\n\nlet postgresOk = false;\ntry {\n  const pgItems = $('Postgres Health').all();\n  postgresOk = pgItems.length > 0 && !pgItems[0].json.error && Number(pgItems[0].json.ok) === 1;\n} catch (e) {\n  postgresOk = false;\n}\n\nconst failures = [];\nif (!metabaseOk) failures.push('metabase');\nif (!postgresOk) failures.push('postgres');\n\nreturn [{\n  json: {\n    timestamp: new Date().toISOString(),\n    ok: failures.length === 0,\n    metabaseOk,\n    postgresOk,\n    failures,\n  },\n}];"
+        },
+        "position": [
+          672,
+          0
+        ],
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2
+      },
+      {
+        "id": "76702888-ecd9-4041-a154-d8e626af84f7",
+        "name": "Any Failure?",
+        "parameters": {
+          "conditions": {
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "fb3dbf93-bcd1-444e-b82d-b93fead64ebd",
+                "leftValue": "={{ $json.ok }}",
+                "operator": {
+                  "operation": "equals",
+                  "type": "boolean"
+                },
+                "rightValue": false
+              }
+            ],
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 4
+            }
+          },
+          "options": {}
+        },
+        "position": [
+          896,
+          0
+        ],
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4
+      }
+    ],
+    "updatedAt": "2026-12-29T21:10:37.764Z",
+    "versionId": "af6143ed-8fb0-4f20-be06-a431b9157e37",
+    "workflowId": "JHEP4pXyRIDLoFR2",
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-12-29T21:20:46.497Z",
+        "event": "activated",
+        "id": 1,
+        "userId": "4fec0c8c-0da7-436c-bd68-6df97856d10c",
+        "versionId": "af6143ed-8fb0-4f20-be06-a431b9157e37",
+        "workflowId": "JHEP4pXyRIDLoFR2"
+      }
+    ]
+  },
+  "activeVersionId": "af6143ed-8fb0-4f20-be06-a431b9157e37",
+  "connections": {
+    "Any Failure?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Log Failure",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Evaluate Health": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Any Failure?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Metabase Health": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Postgres Health",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Postgres Health": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Evaluate Health",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Metabase Health",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "description": null,
+  "id": "JHEP4pXyRIDLoFR2",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "homelab-healthcheck",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "09c7d2e6-9976-41c0-971f-8f37a8b3b708",
+      "name": "Schedule Trigger",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours"
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4
+    },
+    {
+      "id": "5fe96caa-50f7-4dea-98de-94f172210a1f",
+      "name": "Metabase Health",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "options": {},
+        "url": "http://metabase:3000/api/health"
+      },
+      "position": [
+        224,
+        0
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "6NEYLLq4suSAvL0O",
+          "name": "Postgres account"
+        }
+      },
+      "id": "23ba7a49-d099-4db8-adfb-0fccb8935c53",
+      "name": "Postgres Health",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {},
+        "query": "SELECT 1 AS ok"
+      },
+      "position": [
+        448,
+        0
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9
+    },
+    {
+      "id": "4685144c-7d91-4508-81a5-da437c10e319",
+      "name": "Evaluate Health",
+      "parameters": {
+        "jsCode": "let metabaseOk = false;\ntry {\n  const mb = $('Metabase Health').first().json;\n  metabaseOk = Boolean(mb && mb.status === 'ok');\n} catch (e) {\n  metabaseOk = false;\n}\n\nlet postgresOk = false;\ntry {\n  const pgItems = $('Postgres Health').all();\n  postgresOk = pgItems.length > 0 && !pgItems[0].json.error && Number(pgItems[0].json.ok) === 1;\n} catch (e) {\n  postgresOk = false;\n}\n\nconst failures = [];\nif (!metabaseOk) failures.push('metabase');\nif (!postgresOk) failures.push('postgres');\n\nreturn [{\n  json: {\n    timestamp: new Date().toISOString(),\n    ok: failures.length === 0,\n    metabaseOk,\n    postgresOk,\n    failures,\n  },\n}];"
+      },
+      "position": [
+        672,
+        0
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "76702888-ecd9-4041-a154-d8e626af84f7",
+      "name": "Any Failure?",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fb3dbf93-bcd1-444e-b82d-b93fead64ebd",
+              "leftValue": "={{ $json.ok }}",
+              "operator": {
+                "operation": "equals",
+                "type": "boolean"
+              },
+              "rightValue": false
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          }
+        },
+        "options": {}
+      },
+      "position": [
+        896,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "credentials": {
+        "postgres": {
+          "id": "6NEYLLq4suSAvL0O",
+          "name": "Postgres account"
+        }
+      },
+      "id": "0fda6376-381c-4576-abdb-eeac8803f486",
+      "name": "Log Failure",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "operation": "executeQuery",
+        "options": {},
+        "query": "INSERT INTO homelab_health_logs (checked_at, overall_ok, metabase_ok, postgres_ok, failures)\nVALUES (\n  '{{ $json.timestamp }}'::timestamptz,\n  {{ $json.ok }},\n  {{ $json.metabaseOk }},\n  {{ $json.postgresOk }},\n  ARRAY[{{ $json.failures.map(f => \"'\" + f + \"'\").join(',') }}]::text[]\n);"
+      },
+      "position": [
+        1120,
+        -96
+      ],
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.9
+    }
+  ],
+  "parentFolder": null,
+  "pinData": {},
+  "settings": {
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": {
+    "node:Schedule Trigger": {
+      "recurrenceRuleSignatures": [
+        null
+      ],
+      "recurrenceRules": [
+        null
+      ]
+    }
+  },
+  "tags": [],
+  "versionCounter": 25
+}

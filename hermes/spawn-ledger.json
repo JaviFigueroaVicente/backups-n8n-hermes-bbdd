@@ -1,0 +1,38 @@
+[
+  {
+    "pid": 425489,
+    "create_time": 1798568619.11,
+    "purpose": "mcp-helper",
+    "install": "ee6eb793782f",
+    "spawner_pid": 425358,
+    "spawner_create": 1798568615.52,
+    "registered_at": 1798568619.2102141,
+    "argv": "/opt/homelab/mcp-bridges/hermes-n8n-mcp/.venv/bin/python /opt/homelab/mcp-bridges/hermes-n8n-mcp/server.py",
+    "host": "",
+    "port": null,
+    "profile": "",
+    "hermes_home": "",
+    "isolated": false,
+    "boot_start": 24987.11,
+    "spawner_boot": 24983.52,
+    "boot_id": "31c72a05-8c5b-4dc8-b7e4-4c04a2d25b55"
+  },
+  {
+    "pid": 425537,
+    "create_time": 1798568620.59,
+    "purpose": "cli",
+    "install": "ee6eb793782f",
+    "spawner_pid": null,
+    "spawner_create": null,
+    "registered_at": 1798568622.0334127,
+    "argv": "-c",
+    "host": "",
+    "port": null,
+    "profile": "",
+    "hermes_home": "/home/javi/.hermes",
+    "isolated": false,
+    "boot_start": 24988.59,
+    "spawner_boot": null,
+    "boot_id": "31c72a05-8c5b-4dc8-b7e4-4c04a2d25b55"
+  }
+]

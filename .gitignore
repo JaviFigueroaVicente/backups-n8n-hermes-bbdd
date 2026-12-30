@@ -1,0 +1,19 @@
+*.env
+*secret*
+*token*
+*apikey*
+*api_key*
+*.pem
+*.key
+*.dump
+*.sql.gz
+__pycache__/
+hermes/tools/
+
+# Artefactos pesados / cachés de Hermes
+hermes/tools/
+hermes/hermes-agent/
+hermes/cache/
+hermes/installs/
+hermes/models_dev_cache.json
+hermes/backups/

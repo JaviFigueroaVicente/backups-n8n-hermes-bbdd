@@ -1,0 +1,32 @@
+{
+  "identity": {
+    "root": "/home/javi/.hermes/hermes-agent",
+    "home": "/home/javi/.hermes",
+    "head": "d8778557d325ba4ad5c7da02ec9717c7e7b72e66",
+    "origin": "https://github.com/NousResearch/hermes-agent.git",
+    "branch": "main",
+    "channel": "stable",
+    "embedded": null,
+    "branchOverride": false,
+    "channelProtocol": 4,
+    "forwardOnly": true
+  },
+  "ts": 1798563954.5909734,
+  "status": {
+    "supported": true,
+    "hermesRoot": "/home/javi/.hermes/hermes-agent",
+    "behind": 0,
+    "commits": [],
+    "currentSha": "d8778557d325ba4ad5c7da02ec9717c7e7b72e66",
+    "currentBranch": "HEAD",
+    "dirty": false,
+    "channel": "stable",
+    "fetchedAt": 1798563954590,
+    "targetSha": "d8778557d325ba4ad5c7da02ec9717c7e7b72e66",
+    "updateAvailable": false,
+    "sourceVersion": "1.1.2",
+    "buildId": null,
+    "aheadOfRelease": false,
+    "rollback": false
+  }
+}
