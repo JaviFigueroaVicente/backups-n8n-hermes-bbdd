@@ -1,0 +1,75 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute a command",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "description": null,
+  "id": "fPD88CqVEHBj82I3",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "My workflow",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "3c45e1d5-1a6e-4cc4-9315-ed0d8e2827d4",
+      "name": "Schedule Trigger",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 4
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4
+    },
+    {
+      "credentials": {
+        "sshPassword": {
+          "id": "G8dJdG2kE6GIYRs6",
+          "name": "SSH Password account"
+        }
+      },
+      "id": "612aae18-15ae-44cc-bb33-4819a0a456d5",
+      "name": "Execute a command",
+      "parameters": {},
+      "position": [
+        224,
+        0
+      ],
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1
+    }
+  ],
+  "parentFolder": null,
+  "pinData": {},
+  "settings": {
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "tags": [],
+  "versionCounter": 8
+}
