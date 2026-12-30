@@ -17,3 +17,9 @@ hermes/cache/
 hermes/installs/
 hermes/models_dev_cache.json
 hermes/backups/
+
+# Estado volátil / locks / métricas de Hermes
+hermes/state/
+hermes/terminal-sessions/
+hermes/telemetry/
+hermes/*.lock
