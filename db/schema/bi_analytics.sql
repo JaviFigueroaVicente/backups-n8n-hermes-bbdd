@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict 3kKmzjcBQOTQFvvBTGYWSqq8PLifvYDUCF7MAQZNa6QSQsm9vI80ylRmdLsAMZL
+\restrict Fm4uo3hepHFKp6vjeZCbb0HwOfZHvEHx2KjxAtVuoXYa0zCQYgj6QuJvPn9R0vJ
 
 -- Dumped from database version 16.16 (Debian 16.16-1.pgdg13+1)
 -- Dumped by pg_dump version 16.16 (Debian 16.16-1.pgdg13+1)
@@ -75,5 +75,5 @@ ALTER TABLE ONLY public.homelab_health_logs
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 3kKmzjcBQOTQFvvBTGYWSqq8PLifvYDUCF7MAQZNa6QSQsm9vI80ylRmdLsAMZL
+\unrestrict Fm4uo3hepHFKp6vjeZCbb0HwOfZHvEHx2KjxAtVuoXYa0zCQYgj6QuJvPn9R0vJ
 
