@@ -1,0 +1,160 @@
+{
+  "active": true,
+  "activeVersion": {
+    "authors": "Javier Figueroa",
+    "autosaved": true,
+    "connections": {
+      "Schedule Trigger": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Execute a command",
+              "type": "main"
+            }
+          ]
+        ]
+      }
+    },
+    "createdAt": "2026-12-30T23:46:11.797Z",
+    "description": "",
+    "name": "Version 81c98123",
+    "nodeGroups": [],
+    "nodes": [
+      {
+        "id": "3c45e1d5-1a6e-4cc4-9315-ed0d8e2827d4",
+        "name": "Schedule Trigger",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "rule": {
+            "interval": [
+              {
+                "triggerAtHour": 4
+              }
+            ]
+          }
+        },
+        "position": [
+          0,
+          0
+        ],
+        "type": "n8n-nodes-base.scheduleTrigger",
+        "typeVersion": 1.4
+      },
+      {
+        "credentials": {
+          "sshPassword": {
+            "id": "G8dJdG2kE6GIYRs6",
+            "name": "SSH Password account"
+          }
+        },
+        "id": "612aae18-15ae-44cc-bb33-4819a0a456d5",
+        "name": "Execute a command",
+        "parameters": {
+          "command": "/bin/bash /opt/homelab-backups/backup-homelab.sh"
+        },
+        "position": [
+          224,
+          0
+        ],
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1
+      }
+    ],
+    "updatedAt": "2026-12-30T23:46:41.000Z",
+    "versionId": "81c98123-a695-45a6-acb6-ba3db53e5d6f",
+    "workflowId": "fPD88CqVEHBj82I3",
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-12-30T23:46:41.674Z",
+        "event": "activated",
+        "id": 5,
+        "userId": "4fec0c8c-0da7-436c-bd68-6df97856d10c",
+        "versionId": "81c98123-a695-45a6-acb6-ba3db53e5d6f",
+        "workflowId": "fPD88CqVEHBj82I3"
+      }
+    ]
+  },
+  "activeVersionId": "81c98123-a695-45a6-acb6-ba3db53e5d6f",
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute a command",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "description": null,
+  "id": "fPD88CqVEHBj82I3",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Backups Github",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "id": "3c45e1d5-1a6e-4cc4-9315-ed0d8e2827d4",
+      "name": "Schedule Trigger",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 4
+            }
+          ]
+        }
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4
+    },
+    {
+      "credentials": {
+        "sshPassword": {
+          "id": "G8dJdG2kE6GIYRs6",
+          "name": "SSH Password account"
+        }
+      },
+      "id": "612aae18-15ae-44cc-bb33-4819a0a456d5",
+      "name": "Execute a command",
+      "parameters": {
+        "command": "/bin/bash /opt/homelab-backups/backup-homelab.sh"
+      },
+      "position": [
+        224,
+        0
+      ],
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1
+    }
+  ],
+  "parentFolder": null,
+  "pinData": {},
+  "settings": {
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": {
+    "node:Schedule Trigger": {
+      "recurrenceRuleSignatures": [
+        null
+      ],
+      "recurrenceRules": [
+        null
+      ]
+    }
+  },
+  "tags": [],
+  "versionCounter": 9
+}
