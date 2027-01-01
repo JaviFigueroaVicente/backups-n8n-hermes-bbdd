@@ -1,57 +1,20 @@
 {
   "schema": 1,
-  "kind": "plugin-check",
+  "kind": "sync",
   "update_id": null,
-  "started_at": "2026-12-31T13:35:14.446413+00:00",
+  "started_at": "2027-01-01T13:35:44.193779+00:00",
   "steps": [],
-  "venv_rebuild": null,
-  "feature_list": null,
+  "venv_rebuild": {
+    "ok": false,
+    "reason": "already in sync"
+  },
+  "feature_list": [
+    "all"
+  ],
   "platform": null,
   "outcome": "ok",
   "warnings": [],
   "refusal": null,
-  "plugin_checks": [
-    {
-      "name": "google",
-      "class": "catalog",
-      "current": "74185f308f771f060af21c6de97edceb40803f43",
-      "latest": "74185f308f771f060af21c6de97edceb40803f43",
-      "update_available": false,
-      "needs_fixing": null,
-      "min_hermes": ">=0.23.6",
-      "reason": ""
-    },
-    {
-      "name": "hermes-mobile-app-connector",
-      "class": "catalog",
-      "current": "94a700a16def7531a5f92044072a291b80978129",
-      "latest": "94a700a16def7531a5f92044072a291b80978129",
-      "update_available": false,
-      "needs_fixing": null,
-      "min_hermes": ">=0.23.6",
-      "reason": ""
-    },
-    {
-      "name": "qqbot",
-      "class": "catalog",
-      "current": "ca1a339bf4b4c3df89b87bfcfe39fd1798254306",
-      "latest": "ca1a339bf4b4c3df89b87bfcfe39fd1798254306",
-      "update_available": false,
-      "needs_fixing": null,
-      "min_hermes": ">=0.23.4",
-      "reason": ""
-    },
-    {
-      "name": "weixin",
-      "class": "catalog",
-      "current": "4a7abc778fede0b4b7fe74c08969bb131dc47b93",
-      "latest": "4a7abc778fede0b4b7fe74c08969bb131dc47b93",
-      "update_available": false,
-      "needs_fixing": null,
-      "min_hermes": ">=0.22.3",
-      "reason": ""
-    }
-  ],
   "exit_code": 0,
-  "finished_at": "2026-12-31T13:35:14.446514+00:00"
+  "finished_at": "2027-01-01T13:35:44.547234+00:00"
 }

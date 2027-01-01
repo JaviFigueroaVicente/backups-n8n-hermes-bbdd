@@ -16,9 +16,9 @@
         ]
       }
     },
-    "createdAt": "2027-01-01T13:03:48.884Z",
+    "createdAt": "2027-01-01T13:14:06.230Z",
     "description": "",
-    "name": "Version 2c736a7d",
+    "name": "Version 1135d765",
     "nodeGroups": [],
     "nodes": [
       {
@@ -30,7 +30,7 @@
             "interval": [
               {
                 "triggerAtHour": 4,
-                "triggerAtMinute": 30
+                "triggerAtMinute": 5
               }
             ]
           }
@@ -62,21 +62,21 @@
         "typeVersion": 1
       }
     ],
-    "updatedAt": "2027-01-01T13:03:56.000Z",
-    "versionId": "2c736a7d-a875-4780-83d5-095ae05916bf",
+    "updatedAt": "2027-01-01T13:14:19.000Z",
+    "versionId": "1135d765-2f10-4de1-b865-a2f6973f1002",
     "workflowId": "fPD88CqVEHBj82I3",
     "workflowPublishHistory": [
       {
-        "createdAt": "2027-01-01T13:03:56.960Z",
+        "createdAt": "2027-01-01T13:14:19.168Z",
         "event": "activated",
-        "id": 18,
+        "id": 20,
         "userId": "4fec0c8c-0da7-436c-bd68-6df97856d10c",
-        "versionId": "2c736a7d-a875-4780-83d5-095ae05916bf",
+        "versionId": "1135d765-2f10-4de1-b865-a2f6973f1002",
         "workflowId": "fPD88CqVEHBj82I3"
       }
     ]
   },
-  "activeVersionId": "2c736a7d-a875-4780-83d5-095ae05916bf",
+  "activeVersionId": "1135d765-2f10-4de1-b865-a2f6973f1002",
   "connections": {
     "Schedule Trigger": {
       "main": [
@@ -108,7 +108,7 @@
           "interval": [
             {
               "triggerAtHour": 4,
-              "triggerAtMinute": 30
+              "triggerAtMinute": 5
             }
           ]
         }
@@ -158,5 +158,5 @@
     }
   },
   "tags": [],
-  "versionCounter": 12
+  "versionCounter": 13
 }
