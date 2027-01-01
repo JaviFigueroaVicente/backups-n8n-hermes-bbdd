@@ -1,1 +1,1 @@
-{"openai-api": {"fp": "5399af1fb2a9711c", "at": 1798654007.6063802, "models": ["qwen2.5-coder:7b"]}, "custom:http://127.0.0.1:11434/v1#cbe4e4162cb98225": {"fp": "cbe4e4162cb98225", "at": 1798655823.461244, "models": ["qwen2.5-coder:7b"], "native_catalog": true}}
+{"openai-api": {"fp": "5399af1fb2a9711c", "at": 1798741789.4883115, "models": ["qwen3:8b-8k", "qwen3:8b"]}, "custom:http://127.0.0.1:11434/v1#cbe4e4162cb98225": {"fp": "cbe4e4162cb98225", "at": 1798741789.6820016, "models": ["qwen3:8b-8k", "qwen3:8b"], "native_catalog": true}}

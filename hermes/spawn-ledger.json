@@ -1,20 +1,20 @@
 [
   {
-    "pid": 267083,
-    "create_time": 1798651689.34,
-    "purpose": "dashboard",
+    "pid": 7969,
+    "create_time": 1798733086.16,
+    "purpose": "cli",
     "install": "ee6eb793782f",
     "spawner_pid": null,
     "spawner_create": null,
-    "registered_at": 1798651692.1231894,
-    "argv": "-c dashboard",
-    "host": "127.0.0.1",
-    "port": 9119,
+    "registered_at": 1798733088.1863642,
+    "argv": "-c",
+    "host": "",
+    "port": null,
     "profile": "",
     "hermes_home": "/home/javi/.hermes",
     "isolated": false,
-    "boot_start": 81222.34,
+    "boot_start": 2405.16,
     "spawner_boot": null,
-    "boot_id": "bc7d17ae-480b-4cfe-b0fe-d24be93a7b62"
+    "boot_id": "73092c12-32b1-427a-b473-8f209b4a56f4"
   }
 ]

@@ -1,0 +1,11 @@
+description: El agente lee la carpeta proyectos del msi a traves de ssh
+description_auto: false
+ui_meta:
+  hermes-bots:
+    shape: orb:0
+    color: '#0000f2'
+    imageKind: shape
+    title: Lectura Carpeta Proyectos
+    created: 1798737509799
+_ui_meta_revisions:
+  hermes-bots: 1

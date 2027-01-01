@@ -2388,6 +2388,7 @@ _default_plugins_installed:
   - weixin
 gateway:
   service_install_choice: install
+  multiplex_profiles: true
 telemetry:
   shared_metrics:
     enabled: false

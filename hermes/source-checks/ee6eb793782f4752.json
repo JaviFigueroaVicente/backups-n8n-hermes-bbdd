@@ -11,7 +11,7 @@
     "channelProtocol": 4,
     "forwardOnly": true
   },
-  "ts": 1798651692.6720045,
+  "ts": 1798741788.3215044,
   "status": {
     "supported": true,
     "hermesRoot": "/home/javi/.hermes/hermes-agent",
@@ -21,7 +21,7 @@
     "currentBranch": "HEAD",
     "dirty": false,
     "channel": "stable",
-    "fetchedAt": 1798651692672,
+    "fetchedAt": 1798741788321,
     "targetSha": "d8778557d325ba4ad5c7da02ec9717c7e7b72e66",
     "updateAvailable": false,
     "sourceVersion": "1.1.2",

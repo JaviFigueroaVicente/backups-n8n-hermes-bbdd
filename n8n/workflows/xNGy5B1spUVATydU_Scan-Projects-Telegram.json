@@ -1,0 +1,407 @@
+{
+  "active": true,
+  "activeVersion": {
+    "authors": "Javier Figueroa Vicente",
+    "autosaved": true,
+    "connections": {
+      "Empezar proceso de scan": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Execute scan project",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Execute scan project": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Resultado scan",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "If": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "Empezar proceso de scan",
+              "type": "main"
+            }
+          ]
+        ]
+      },
+      "Telegram Trigger": {
+        "main": [
+          [
+            {
+              "index": 0,
+              "node": "If",
+              "type": "main"
+            }
+          ]
+        ]
+      }
+    },
+    "createdAt": "2026-12-31T20:54:19.798Z",
+    "description": "",
+    "name": "Version 8d906dc3",
+    "nodeGroups": [],
+    "nodes": [
+      {
+        "credentials": {
+          "telegramApi": {
+            "id": "zNFHneqxddkzJDNF",
+            "name": "Homelab Health Bot"
+          }
+        },
+        "id": "ae65b2e4-605f-41c9-9c72-f22001d3a0c7",
+        "name": "Telegram Trigger",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "additionalFields": {},
+          "updates": [
+            "message"
+          ]
+        },
+        "position": [
+          0,
+          0
+        ],
+        "type": "n8n-nodes-base.telegramTrigger",
+        "typeVersion": 1.5,
+        "webhookId": "4de0f542-a931-40ad-9cca-88dce5b90ff0"
+      },
+      {
+        "id": "ad23b0d9-9689-418a-90bf-5f2f3b842893",
+        "name": "If",
+        "parameters": {
+          "conditions": {
+            "combinator": "and",
+            "conditions": [
+              {
+                "id": "fb080daf-4934-4a55-bd05-7a55a38b2a04",
+                "leftValue": "={{ $json.message.chat.id }}",
+                "operator": {
+                  "name": "filter.operator.equals",
+                  "operation": "equals",
+                  "type": "string"
+                },
+                "rightValue": "=6234168832"
+              },
+              {
+                "id": "b6d40f3c-ef74-45b2-9988-de3dcb90ef33",
+                "leftValue": "={{ $json.message.text }}",
+                "operator": {
+                  "operation": "startsWith",
+                  "type": "string"
+                },
+                "rightValue": "/scan-projects"
+              }
+            ],
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 4
+            }
+          },
+          "looseTypeValidation": true,
+          "options": {}
+        },
+        "position": [
+          224,
+          0
+        ],
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.4
+      },
+      {
+        "credentials": {
+          "telegramApi": {
+            "id": "zNFHneqxddkzJDNF",
+            "name": "Homelab Health Bot"
+          }
+        },
+        "id": "efaa6a20-17b3-45fa-b9a0-8f8c0e502f32",
+        "name": "Empezar proceso de scan",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "additionalFields": {},
+          "chatId": "={{ $json.message.chat.id }}",
+          "text": "⏱️Iniciando escaneo de proyectos en el MSI..."
+        },
+        "position": [
+          448,
+          -96
+        ],
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.3,
+        "webhookId": "dd21e812-3de9-46eb-a6e3-a55ce3c04ed0"
+      },
+      {
+        "credentials": {
+          "telegramApi": {
+            "id": "zNFHneqxddkzJDNF",
+            "name": "Homelab Health Bot"
+          }
+        },
+        "id": "ed2179c2-d383-444a-8c97-3234a8749ed9",
+        "name": "Resultado scan",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "additionalFields": {},
+          "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+          "text": "=Resultado del escaneo:  {{ $json.stdout || $json.stderr || 'Sin salida.' }}"
+        },
+        "position": [
+          896,
+          -96
+        ],
+        "type": "n8n-nodes-base.telegram",
+        "typeVersion": 1.3,
+        "webhookId": "492f2118-f573-4cef-a939-957da219198f"
+      },
+      {
+        "credentials": {
+          "sshPassword": {
+            "id": "G8dJdG2kE6GIYRs6",
+            "name": "SSH Password account"
+          }
+        },
+        "id": "57bac68a-fefc-402f-bcc5-d1adaa4debdf",
+        "name": "Execute scan project",
+        "onError": "continueRegularOutput",
+        "parameters": {
+          "command": "={{ $('Telegram Trigger').item.json.message.text.trim() === '/scan-projects force' ? 'rm -f /home/javi/.last_scan_proyectos && ' : '' }}/home/javi/scan_proyectos.sh 2>&1 | tail -n 30"
+        },
+        "position": [
+          672,
+          -96
+        ],
+        "type": "n8n-nodes-base.ssh",
+        "typeVersion": 1
+      }
+    ],
+    "updatedAt": "2026-12-31T20:55:13.000Z",
+    "versionId": "8d906dc3-18d3-498f-b30b-f028a8e003f6",
+    "workflowId": "xNGy5B1spUVATydU",
+    "workflowPublishHistory": [
+      {
+        "createdAt": "2026-12-31T20:55:13.424Z",
+        "event": "activated",
+        "id": 16,
+        "userId": "4fec0c8c-0da7-436c-bd68-6df97856d10c",
+        "versionId": "8d906dc3-18d3-498f-b30b-f028a8e003f6",
+        "workflowId": "xNGy5B1spUVATydU"
+      }
+    ]
+  },
+  "activeVersionId": "8d906dc3-18d3-498f-b30b-f028a8e003f6",
+  "connections": {
+    "Empezar proceso de scan": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Execute scan project",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Execute scan project": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Resultado scan",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Empezar proceso de scan",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "If",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "description": null,
+  "id": "xNGy5B1spUVATydU",
+  "isArchived": false,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "name": "Scan Projects Telegram",
+  "nodeGroups": [],
+  "nodes": [
+    {
+      "credentials": {
+        "telegramApi": {
+          "id": "zNFHneqxddkzJDNF",
+          "name": "Homelab Health Bot"
+        }
+      },
+      "id": "ae65b2e4-605f-41c9-9c72-f22001d3a0c7",
+      "name": "Telegram Trigger",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "additionalFields": {},
+        "updates": [
+          "message"
+        ]
+      },
+      "position": [
+        0,
+        0
+      ],
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "webhookId": "4de0f542-a931-40ad-9cca-88dce5b90ff0"
+    },
+    {
+      "id": "ad23b0d9-9689-418a-90bf-5f2f3b842893",
+      "name": "If",
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fb080daf-4934-4a55-bd05-7a55a38b2a04",
+              "leftValue": "={{ $json.message.chat.id }}",
+              "operator": {
+                "name": "filter.operator.equals",
+                "operation": "equals",
+                "type": "string"
+              },
+              "rightValue": "=6234168832"
+            },
+            {
+              "id": "b6d40f3c-ef74-45b2-9988-de3dcb90ef33",
+              "leftValue": "={{ $json.message.text }}",
+              "operator": {
+                "operation": "startsWith",
+                "type": "string"
+              },
+              "rightValue": "/scan-projects"
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          }
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "position": [
+        224,
+        0
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4
+    },
+    {
+      "credentials": {
+        "telegramApi": {
+          "id": "zNFHneqxddkzJDNF",
+          "name": "Homelab Health Bot"
+        }
+      },
+      "id": "efaa6a20-17b3-45fa-b9a0-8f8c0e502f32",
+      "name": "Empezar proceso de scan",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "additionalFields": {},
+        "chatId": "={{ $json.message.chat.id }}",
+        "text": "⏱️Iniciando escaneo de proyectos en el MSI..."
+      },
+      "position": [
+        448,
+        -96
+      ],
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "webhookId": "dd21e812-3de9-46eb-a6e3-a55ce3c04ed0"
+    },
+    {
+      "credentials": {
+        "telegramApi": {
+          "id": "zNFHneqxddkzJDNF",
+          "name": "Homelab Health Bot"
+        }
+      },
+      "id": "ed2179c2-d383-444a-8c97-3234a8749ed9",
+      "name": "Resultado scan",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "additionalFields": {},
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "=Resultado del escaneo:  {{ $json.stdout || $json.stderr || 'Sin salida.' }}"
+      },
+      "position": [
+        896,
+        -96
+      ],
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.3,
+      "webhookId": "492f2118-f573-4cef-a939-957da219198f"
+    },
+    {
+      "credentials": {
+        "sshPassword": {
+          "id": "G8dJdG2kE6GIYRs6",
+          "name": "SSH Password account"
+        }
+      },
+      "id": "57bac68a-fefc-402f-bcc5-d1adaa4debdf",
+      "name": "Execute scan project",
+      "onError": "continueRegularOutput",
+      "parameters": {
+        "command": "={{ $('Telegram Trigger').item.json.message.text.trim() === '/scan-projects force' ? 'rm -f /home/javi/.last_scan_proyectos && ' : '' }}/home/javi/scan_proyectos.sh 2>&1 | tail -n 30"
+      },
+      "position": [
+        672,
+        -96
+      ],
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1
+    }
+  ],
+  "parentFolder": null,
+  "pinData": {},
+  "settings": {
+    "binaryMode": "separate",
+    "executionOrder": "v1"
+  },
+  "sourceWorkflowId": null,
+  "staticData": null,
+  "tags": [],
+  "versionCounter": 36
+}
