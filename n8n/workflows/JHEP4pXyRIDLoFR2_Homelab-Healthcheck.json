@@ -350,7 +350,7 @@
   "meta": {
     "templateCredsSetupCompleted": true
   },
-  "name": "homelab-healthcheck",
+  "name": "Homelab Healthcheck",
   "nodeGroups": [],
   "nodes": [
     {
